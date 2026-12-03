@@ -1,5 +1,5 @@
 {
-    'name': "equipo_prestamos",
+    'name': "Préstamo de equipos",
 
     'summary': "Short (1 phrase/line) summary of the module's purpose",
 
@@ -15,15 +15,18 @@ Long description of module's purpose
     # for the full list
     'category': 'Uncategorized',
     'version': '0.1',
+    'application': True,
 
     # any module necessary for this one to work correctly
     'depends': ['base'],
 
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
+        'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
+        'views/equipo_views.xml',
+        'views/marca_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

@@ -1,24 +1,28 @@
-from odoo import api, fields, models
+# models/equipo.py
+from odoo import fields, models
 
 
-class EquipoPrestamos(models.Model):
-    _name = 'equipo_prestamos.equipo_prestamos'
-    _description = 'Equipo de préstamos'
+class Equipo(models.Model):
+    _name = 'equipo.prestamos.equipo'
+    _description = 'Equipo disponible para préstamo'
 
     name = fields.Char(string='Nombre', required=True)
-    marca_id = fields.Many2one(
-        'equipo_prestamos.marca',
-        string='Marca',
-    )
-    value = fields.Integer(string='Valor')
-    value2 = fields.Float(
-        string='Porcentaje',
-        compute='_compute_value_pc',
-        store=True,
-    )
-    description = fields.Text(string='Descripción')
+    codigo = fields.Char(string='Código de inventario')
+    categoria = fields.Selection([
+        ('laptop', 'Laptop'),
+        ('impresora', 'Impresora'),
+        ('proyector', 'Proyector'),
+        ('camara', 'Cámara'),
+        ('otro', 'Otro'),
+    ], string='Categoría')
+    estado = fields.Selection([
+        ('disponible', 'Disponible'),
+        ('prestado', 'Prestado'),
+        ('mantenimiento', 'En mantenimiento'),
+    ], string='Estado', default='disponible')
 
-    @api.depends('value')
-    def _compute_value_pc(self):
-        for record in self:
-            record.value2 = float(record.value or 0) / 100
+    prestamo_ids = fields.One2many(
+        comodel_name='equipo.prestamos.prestamo',
+        inverse_name='equipo_id',
+        string='Historial de préstamos',
+    )

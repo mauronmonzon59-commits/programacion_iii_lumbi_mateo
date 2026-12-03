@@ -2,13 +2,9 @@ from odoo import fields, models
 
 
 class Marca(models.Model):
-    _name = 'equipo_prestamos.marca'
-    _description = 'Marca de equipo'
-    _order = 'name'
+    _name = 'equipo.prestamos.marca'
+    _description = 'Marca del equipo'
 
     name = fields.Char(string='Nombre', required=True)
-    equipo_ids = fields.One2many(
-        'equipo_prestamos.equipo_prestamos',
-        'marca_id',
-        string='Equipos',
-    )
+    codigo = fields.Char(string='Código de Marca')
+    descripcion = fields.Char(string='Descripción')
