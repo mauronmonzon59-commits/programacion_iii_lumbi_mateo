@@ -6,6 +6,7 @@
     'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',
+        'views/curso_views.xml',
     ],
     'application': True,
     'installable': True,
