@@ -10,7 +10,12 @@ class CursoOnline(models.Model):
 
     name = fields.Char(string='Nombre del curso', required=True)
     description = fields.Text(string='Descripción')
-    instructor = fields.Char(string='Instructor', required=True)
+    instructor_id = fields.Many2one(
+        'cursos_online.instructor',
+        string='Instructor',
+        required=True,
+        ondelete='restrict',
+    )
     duration_hours = fields.Float(
         string='Duración (horas)',
         required=True,
@@ -43,6 +48,13 @@ class CursoOnline(models.Model):
         string='Estado',
         required=True,
         default='draft',
+    )
+    student_ids = fields.Many2many(
+        'cursos_online.estudiante',
+        'cursos_online_curso_estudiante_rel',
+        'curso_id',
+        'estudiante_id',
+        string='Estudiantes',
     )
 
     @api.constrains('duration_hours', 'price')

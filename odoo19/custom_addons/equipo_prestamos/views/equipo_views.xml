@@ -2,30 +2,39 @@
 <odoo>
 
     <record id="equipo_prestamos_equipo_view_list" model="ir.ui.view">
-        <field name="name">equipo.prestamos.equipo_prestamos.view.list</field>
-        <field name="model">equipo_prestamos.equipo_prestamos</field>
+        <field name="name">equipo.prestamos.equipo.view.list</field>
+        <field name="model">equipo.prestamos.equipo</field>
         <field name="arch" type="xml">
-            <list string="Préstamo de equipos">
+            <list string="Equipos">
                 <field name="name"/>
-                <field name="marca_id"/>
-                <field name="value"/>
-                <field name="value2"/>
+                <field name="codigo"/>
+                <field name="categoria"/>
+                <field name="estado"/>
             </list>
         </field>
     </record>
 
     <record id="equipo_prestamos_equipo_view_form" model="ir.ui.view">
-        <field name="name">equipo.prestamos.equipo_prestamos.view.form</field>
-        <field name="model">equipo_prestamos.equipo_prestamos</field>
+        <field name="name">equipo.prestamos.equipo.view.form</field>
+        <field name="model">equipo.prestamos.equipo</field>
         <field name="arch" type="xml">
-            <form string="Préstamo de equipo">
+            <form string="Equipo">
                 <sheet>
                     <group>
                         <field name="name"/>
-                        <field name="marca_id"/>
-                        <field name="value"/>
-                        <field name="value2"/>
-                        <field name="description"/>
+                        <field name="codigo"/>
+                        <field name="categoria"/>
+                        <field name="estado"/>
+                    </group>
+                    <group string="Historial de préstamos">
+                        <field name="prestamo_ids" nolabel="1">
+                            <list>
+                                <field name="persona_recibe"/>
+                                <field name="fecha_prestamo"/>
+                                <field name="fecha_devolucion_prevista"/>
+                                <field name="estado"/>
+                            </list>
+                        </field>
                     </group>
                 </sheet>
             </form>
@@ -33,8 +42,8 @@
     </record>
 
     <record id="action_equipo_prestamos_equipo" model="ir.actions.act_window">
-        <field name="name">Préstamo de equipos</field>
-        <field name="res_model">equipo_prestamos.equipo_prestamos</field>
+        <field name="name">Equipos</field>
+        <field name="res_model">equipo.prestamos.equipo</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
@@ -49,7 +58,7 @@
               sequence="10"/>
 
     <menuitem id="menu_equipo_prestamos_equipo"
-              name="Préstamos"
+              name="Equipos"
               parent="menu_equipo_prestamos_root"
               action="action_equipo_prestamos_equipo"
               sequence="10"/>
