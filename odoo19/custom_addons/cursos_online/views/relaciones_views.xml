@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="instructor_view_list" model="ir.ui.view">
+        <field name="name">cursos_online.instructor.view.list</field>
+        <field name="model">cursos_online.instructor</field>
+        <field name="arch" type="xml">
+            <list string="Instructores">
+                <field name="name"/>
+                <field name="email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="instructor_view_form" model="ir.ui.view">
+        <field name="name">cursos_online.instructor.view.form</field>
+        <field name="model">cursos_online.instructor</field>
+        <field name="arch" type="xml">
+            <form string="Instructor">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="email"/>
+                    </group>
+                    <group string="Cursos">
+                        <field name="course_ids" nolabel="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="level"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="instructor_action" model="ir.actions.act_window">
+        <field name="name">Instructores</field>
+        <field name="res_model">cursos_online.instructor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="estudiante_view_list" model="ir.ui.view">
+        <field name="name">cursos_online.estudiante.view.list</field>
+        <field name="model">cursos_online.estudiante</field>
+        <field name="arch" type="xml">
+            <list string="Estudiantes">
+                <field name="name"/>
+                <field name="email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="estudiante_view_form" model="ir.ui.view">
+        <field name="name">cursos_online.estudiante.view.form</field>
+        <field name="model">cursos_online.estudiante</field>
+        <field name="arch" type="xml">
+            <form string="Estudiante">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="email"/>
+                    </group>
+                    <group string="Cursos inscritos">
+                        <field name="course_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="estudiante_action" model="ir.actions.act_window">
+        <field name="name">Estudiantes</field>
+        <field name="res_model">cursos_online.estudiante</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_cursos_online_instructores"
+              name="Instructores"
+              parent="menu_cursos_online_root"
+              action="instructor_action"
+              sequence="20"/>
+    <menuitem id="menu_cursos_online_estudiantes"
+              name="Estudiantes"
+              parent="menu_cursos_online_root"
+              action="estudiante_action"
+              sequence="30"/>
+</odoo>

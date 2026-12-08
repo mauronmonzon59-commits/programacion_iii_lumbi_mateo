@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_cursos_online_curso_user,cursos_online.curso user,model_cursos_online_curso,base.group_user,1,1,1,1
+access_cursos_online_instructor_user,cursos_online.instructor user,model_cursos_online_instructor,base.group_user,1,1,1,1
+access_cursos_online_estudiante_user,cursos_online.estudiante user,model_cursos_online_estudiante,base.group_user,1,1,1,1
