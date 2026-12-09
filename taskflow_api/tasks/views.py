@@ -1,7 +1,7 @@
 from django.shortcuts import render
-
 from django.http import HttpResponse
-#1
+
+# 1
 def home(request):
     """Vista de bienvenida de la app tasks."""
     return HttpResponse("""
@@ -13,32 +13,34 @@ def home(request):
         </html>
     """)
 
-#2
+# 2
 def register(request):
     """Registro de usuarios"""
     return HttpResponse("Registro de Usuarios")
-#3
+
+# 3
 def perfil(request):
     """Vista del perfil de usuario"""
     return HttpResponse("Bienvenido a tu perfil")
-    def destination(request, titulo, nombre, cargo):
-    """hola"""
-    return HttpResponse(
-        f"Bienvenido: {titulo} {nombre}, su cargo es: {cargo}")
 
+# 4
+def destination(request, titulo, nombre, cargo):
+    """Vista de destino con parámetros"""
+    return HttpResponse(f"Bienvenido: {titulo} {nombre}, su cargo es: {cargo}")
+
+# 5
 def base_triangulo(request, base, altura):
-    """Registro de usuarios"""
-    return HttpResponse(
-        f"Bienvenido: {titulo} {nombre}, su cargo es: {cargo}")
+    """Cálculo del área de un triángulo"""
+    # Nota: Asegúrate de convertir base y altura a float/int si vienen como strings por la URL
+    area = float(base) * float(altura) / 2
+    return HttpResponse(f"El área de un triángulo es: {area}")
 
-def base_triangulo(request, base, altura):
-    """Registro de usuarios"""
-    return HttpResponse(f"El área de un triángulo es: {base*altura/2}")
-
+# 6
 def my_first_template(request):
     contexto = {
         "titulo": "TaskFlow",
         "mensaje": "Organiza tus proyectos y tareas en un solo lugar",
     }
-    return render(request, "tasks/my-firt-template,.html", contexto)
-
+    # Asegúrate de que tu archivo HTML físico en tu carpeta templates se llame exactamente así
+    return render(request, "tasks/my_first_template.html", contexto)
+        

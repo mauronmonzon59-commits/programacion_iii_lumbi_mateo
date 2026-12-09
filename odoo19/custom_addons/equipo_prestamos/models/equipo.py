@@ -27,8 +27,8 @@ class Equipo(models.Model):
         string='Historial de préstamos',
     )
     marca_id = fields.Many2one(
-    comodel_name='equipo.prestamos.marca',
-    string='Marca',
-    ondelete='restrict',
-    index=True,
-)
+        comodel_name='equipo.prestamos.marca',
+        string='Marca',
+        ondelete='restrict',
+        index=True,
+    )

@@ -6,8 +6,9 @@
         <field name="model">equipo.prestamos.equipo</field>
         <field name="arch" type="xml">
             <list string="Equipos">
-                <field name="name"/>
                 <field name="codigo"/>
+                <field name="name"/>
+                <field name="marca_id"/>
                 <field name="categoria"/>
                 <field name="estado"/>
             </list>
@@ -23,6 +24,7 @@
                     <group>
                         <field name="name"/>
                         <field name="codigo"/>
+                        <field name="marca_id"/>
                         <field name="categoria"/>
                         <field name="estado"/>
                     </group>
