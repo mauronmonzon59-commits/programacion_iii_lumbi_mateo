@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="marca_dell_inicial" model="equipo.prestamos.marca">
+            <field name="name">DELL</field>
+        </record>
+
+        <record id="equipo_impr01" model="equipo.prestamos.equipo">
+            <field name="name">IMPRESORA INYECCIÓN DE TINTA</field>
+            <field name="codigo">IMPR01</field>
+            <field name="categoria">impresora</field>
+            <field name="estado">disponible</field>
+        </record>
+
+        <record id="equipo_inv02" model="equipo.prestamos.equipo">
+            <field name="name">IMPRESORA LASER</field>
+            <field name="codigo">INV02</field>
+            <field name="categoria">impresora</field>
+            <field name="estado">disponible</field>
+        </record>
+
+        <record id="equipo_lg01" model="equipo.prestamos.equipo">
+            <field name="name">MONITOR LG 32 PULGADAS</field>
+            <field name="codigo">LG01</field>
+            <field name="categoria">otro</field>
+            <field name="estado">disponible</field>
+        </record>
+
+        <record id="equipo_mon24" model="equipo.prestamos.equipo">
+            <field name="name">MONITOR 24"</field>
+            <field name="codigo">MON24</field>
+            <field name="categoria">otro</field>
+            <field name="estado">disponible</field>
+        </record>
+
+        <record id="equipo_silla1" model="equipo.prestamos.equipo">
+            <field name="name">SILLA EJECUTIVA</field>
+            <field name="codigo">SILLA1</field>
+            <field name="marca_id" search="[('name', '=', 'HP')]"/>
+            <field name="categoria">otro</field>
+            <field name="estado">disponible</field>
+        </record>
+
+        <record id="equipo_pc011" model="equipo.prestamos.equipo">
+            <field name="name">PC de Escritorio</field>
+            <field name="codigo">pc011</field>
+            <field name="marca_id" search="[('name', '=', 'DELL')]"/>
+            <field name="categoria">otro</field>
+            <field name="estado">disponible</field>
+        </record>
+
+        <record id="equipo_copy01" model="equipo.prestamos.equipo">
+            <field name="name">Fotocopiadora</field>
+            <field name="codigo">copy01</field>
+            <field name="marca_id" search="[('name', '=', 'HP')]"/>
+            <field name="categoria">otro</field>
+            <field name="estado">disponible</field>
+        </record>
+    </data>
+</odoo>
+
