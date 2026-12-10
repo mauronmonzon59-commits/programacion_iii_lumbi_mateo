@@ -31,23 +31,23 @@ class CursoOnline(models.Model):
     price = fields.Monetary(string='Precio', currency_field='currency_id', default=0.0)
     level = fields.Selection(
         [
-            ('beginner', 'Principiante'),
-            ('intermediate', 'Intermedio'),
-            ('advanced', 'Avanzado'),
+            ('principiante', 'Principiante'),
+            ('intermedio', 'Intermedio'),
+            ('avanzado', 'Avanzado'),
         ],
         string='Nivel',
         required=True,
-        default='beginner',
+        default='principiante',
     )
     state = fields.Selection(
         [
-            ('draft', 'Borrador'),
-            ('available', 'Disponible'),
-            ('archived', 'Archivado'),
+            ('borrador', 'Borrador'),
+            ('disponible', 'Disponible'),
+            ('archivado', 'Archivado'),
         ],
         string='Estado',
         required=True,
-        default='draft',
+        default='borrador',
     )
     student_ids = fields.Many2many(
         'cursos_online.estudiante',
