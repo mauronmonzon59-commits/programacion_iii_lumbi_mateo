@@ -21,43 +21,43 @@ estudiantes = Estudiante.search([])
 
 mostrar("cursos = Curso.search([])", cursos)
 mostrar("cursos.ids", cursos.ids)
-mostrar("cursos.mapped('name')", cursos.mapped('name'))
-mostrar("cursos.mapped('instructor_id.name')", cursos.mapped('instructor_id.name'))
-mostrar("cursos.mapped('student_ids.name')", cursos.mapped('student_ids.name'))
+mostrar("cursos.mapped('nombre')", cursos.mapped('nombre'))
+mostrar("cursos.mapped('docente_id.nombre')", cursos.mapped('docente_id.nombre'))
+mostrar("cursos.mapped('estudiantes_ids.nombre')", cursos.mapped('estudiantes_ids.nombre'))
 mostrar("len(cursos)", len(cursos))
 
 # Filtrar un recordset en memoria
-cursos_disponibles = cursos.filtered(lambda curso: curso.state == 'disponible')
+cursos_disponibles = cursos.filtered(lambda curso: curso.estado == 'disponible')
 mostrar(
-    "cursos.filtered(lambda curso: curso.state == 'disponible')",
+    "cursos.filtered(lambda curso: curso.estado == 'disponible')",
     cursos_disponibles,
 )
 
 # Relacion uno a muchos: un instructor puede tener varios cursos
 if cursos:
-    instructor = cursos[0].instructor_id
-    mostrar("instructor = cursos[0].instructor_id", instructor)
-    mostrar("instructor.course_ids", instructor.course_ids)
+    instructor = cursos[0].docente_id
+    mostrar("instructor = cursos[0].docente_id", instructor)
+    mostrar("instructor.cursos_ids", instructor.cursos_ids)
     mostrar(
-        "Curso.search([('instructor_id', '=', instructor.id)])",
-        Curso.search([('instructor_id', '=', instructor.id)]),
+        "Curso.search([('docente_id', '=', instructor.id)])",
+        Curso.search([('docente_id', '=', instructor.id)]),
     )
 
 # Relacion muchos a muchos: varios estudiantes pueden estar en varios cursos
 if cursos:
     curso = cursos[0]
-    mostrar("cursos[0].student_ids", curso.student_ids)
+    mostrar("cursos[0].estudiantes_ids", curso.estudiantes_ids)
     mostrar(
-        "Estudiante.search([('course_ids', 'in', cursos.ids)])",
-        Estudiante.search([('course_ids', 'in', cursos.ids)]),
+        "Estudiante.search([('cursos_ids', 'in', cursos.ids)])",
+        Estudiante.search([('cursos_ids', 'in', cursos.ids)]),
     )
 
 # Recorrer registros y mostrar campos relacionados
 print('>>> for curso in cursos: imprimir curso, instructor y estudiantes')
 for curso in cursos:
-    print('Curso:', curso.name)
-    print('Instructor:', curso.instructor_id.name)
-    print('Estudiantes:', ', '.join(curso.student_ids.mapped('name')))
+    print('Curso:', curso.nombre)
+    print('Instructor:', curso.docente_id.nombre)
+    print('Estudiantes:', ', '.join(curso.estudiantes_ids.mapped('nombre')))
 
 # Operaciones de conjuntos entre recordsets
 a = Curso.search([], limit=3)
@@ -76,57 +76,57 @@ mostrar("Curso.sudo().search_count([])", Curso.sudo().search_count([]))
 
 # Dominios: igualdad, desigualdad y varias condiciones AND
 mostrar(
-    "Curso.search([('state', '=', 'disponible')])",
-    Curso.search([('state', '=', 'disponible')]),
+    "Curso.search([('estado', '=', 'disponible')])",
+    Curso.search([('estado', '=', 'disponible')]),
 )
 mostrar(
-    "Curso.search([('state', '!=', 'archivado')])",
-    Curso.search([('state', '!=', 'archivado')]),
+    "Curso.search([('estado', '!=', 'archivado')])",
+    Curso.search([('estado', '!=', 'archivado')]),
 )
 mostrar(
-    "Curso.search([('state', '=', 'disponible'), ('level', '=', 'principiante')])",
+    "Curso.search([('estado', '=', 'disponible'), ('nivel', '=', 'principiante')])",
     Curso.search([
-        ('state', '=', 'disponible'),
-        ('level', '=', 'principiante'),
+        ('estado', '=', 'disponible'),
+        ('nivel', '=', 'principiante'),
     ]),
 )
 if cursos:
     mostrar(
-        "Curso.search([('name', '=', cursos[0].name)])",
-        Curso.search([('name', '=', cursos[0].name)]),
+        "Curso.search([('nombre', '=', cursos[0].nombre)])",
+        Curso.search([('nombre', '=', cursos[0].nombre)]),
     )
 
 # Orden, limite y desplazamiento
-cursos_ordenados = Curso.search([], order='name desc', limit=4, offset=0)
+cursos_ordenados = Curso.search([], order='nombre desc', limit=4, offset=0)
 mostrar(
-    "Curso.search([], order='name desc', limit=4, offset=0)",
+    "Curso.search([], order='nombre desc', limit=4, offset=0)",
     cursos_ordenados,
 )
-mostrar("cursos_ordenados.mapped('name')", cursos_ordenados.mapped('name'))
+mostrar("cursos_ordenados.mapped('nombre')", cursos_ordenados.mapped('nombre'))
 
 print('>>> for curso in cursos_ordenados: imprimir nombre, instructor y precio')
 for curso in cursos_ordenados:
-    print('Curso:', curso.name)
-    print('Instructor:', curso.instructor_id.name)
-    print('Precio:', curso.price, curso.currency_id.name)
+    print('Curso:', curso.nombre)
+    print('Instructor:', curso.docente_id.nombre)
+    print('Precio:', curso.precio, curso.moneda_id.name)
 
 # Contar registros
 mostrar("Curso.search_count([])", Curso.search_count([]))
 mostrar(
-    "Curso.search_count([('state', '=', 'disponible')])",
-    Curso.search_count([('state', '=', 'disponible')]),
+    "Curso.search_count([('estado', '=', 'disponible')])",
+    Curso.search_count([('estado', '=', 'disponible')]),
 )
 mostrar("Instructor.search_count([])", Instructor.search_count([]))
 mostrar("Estudiante.search_count([])", Estudiante.search_count([]))
 
 # Dominios de inclusion y exclusion
 mostrar(
-    "Curso.search([('state', 'in', ['disponible', 'borrador'])])",
-    Curso.search([('state', 'in', ['disponible', 'borrador'])]),
+    "Curso.search([('estado', 'in', ['disponible', 'borrador'])])",
+    Curso.search([('estado', 'in', ['disponible', 'borrador'])]),
 )
 mostrar(
-    "Curso.search([('state', 'not in', ['archivado'])])",
-    Curso.search([('state', 'not in', ['archivado'])]),
+    "Curso.search([('estado', 'not in', ['archivado'])])",
+    Curso.search([('estado', 'not in', ['archivado'])]),
 )
 
 # Busquedas de texto: like distingue mayusculas; ilike no
@@ -137,9 +137,9 @@ for operador, texto in (
     ('ilike', 'curso'),
     ('not ilike', 'curso'),
 ):
-    dominio = [('name', operador, texto)]
+    dominio = [('nombre', operador, texto)]
     mostrar(
-        f"Curso.search_count([('name', '{operador}', '{texto}')])",
+        f"Curso.search_count([('nombre', '{operador}', '{texto}')])",
         Curso.search_count(dominio),
     )
 
@@ -154,24 +154,24 @@ for operador, valor in (('>=', 1), ('>', 0), ('<=', 10), ('<', 1000000)):
 # Operador OR: cursos disponibles o de nivel avanzado
 dominio_or = [
     '|',
-    ('state', '=', 'disponible'),
-    ('level', '=', 'avanzado'),
+    ('estado', '=', 'disponible'),
+    ('nivel', '=', 'avanzado'),
 ]
 mostrar(
-    "Curso.search(['|', ('state', '=', 'disponible'), ('level', '=', 'avanzado')])",
+    "Curso.search(['|', ('estado', '=', 'disponible'), ('nivel', '=', 'avanzado')])",
     Curso.search(dominio_or),
 )
 
 # OR combinado con AND
 dominio_and_or = [
-    ('state', '!=', 'archivado'),
+    ('estado', '!=', 'archivado'),
     '|',
-    ('state', '=', 'disponible'),
-    ('level', '=', 'avanzado'),
+    ('estado', '=', 'disponible'),
+    ('nivel', '=', 'avanzado'),
 ]
 mostrar(
-    "Curso.search([('state', '!=', 'archivado'), '|', "
-    "('state', '=', 'disponible'), ('level', '=', 'avanzado')])",
+    "Curso.search([('estado', '!=', 'archivado'), '|', "
+    "('estado', '=', 'disponible'), ('nivel', '=', 'avanzado')])",
     Curso.search(dominio_and_or),
 )
 
@@ -179,9 +179,9 @@ mostrar(
 def dominio_cursos(nivel=None, solo_disponibles=False):
     dominio = []
     if nivel:
-        dominio.append(('level', '=', nivel))
+        dominio.append(('nivel', '=', nivel))
     if solo_disponibles:
-        dominio.append(('state', '=', 'disponible'))
+        dominio.append(('estado', '=', 'disponible'))
     return dominio
 
 

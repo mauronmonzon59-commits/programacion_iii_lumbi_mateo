@@ -6,30 +6,31 @@ class CursoOnline(models.Model):
     _name = 'cursos_online.curso'
     _table = 'cursos_online_curso'
     _description = 'Curso online'
-    _order = 'name'
+    _rec_name = 'nombre'
+    _order = 'nombre'
 
-    name = fields.Char(string='Nombre del curso', required=True)
-    description = fields.Text(string='Descripción')
-    instructor_id = fields.Many2one(
+    nombre = fields.Char(string='Nombre del curso', required=True)
+    descripcion = fields.Text(string='Descripción')
+    docente_id = fields.Many2one(
         'cursos_online.instructor',
         string='Instructor',
         required=True,
         ondelete='restrict',
     )
-    duration_hours = fields.Float(
+    duracion_horas = fields.Float(
         string='Duración (horas)',
         required=True,
         default=1.0,
         digits=(16, 2),
     )
-    currency_id = fields.Many2one(
+    moneda_id = fields.Many2one(
         'res.currency',
         string='Moneda',
         required=True,
         default=lambda self: self.env.company.currency_id,
     )
-    price = fields.Monetary(string='Precio', currency_field='currency_id', default=0.0)
-    level = fields.Selection(
+    precio = fields.Monetary(string='Precio', currency_field='moneda_id', default=0.0)
+    nivel = fields.Selection(
         [
             ('principiante', 'Principiante'),
             ('intermedio', 'Intermedio'),
@@ -39,7 +40,7 @@ class CursoOnline(models.Model):
         required=True,
         default='principiante',
     )
-    state = fields.Selection(
+    estado = fields.Selection(
         [
             ('borrador', 'Borrador'),
             ('disponible', 'Disponible'),
@@ -49,7 +50,7 @@ class CursoOnline(models.Model):
         required=True,
         default='borrador',
     )
-    student_ids = fields.Many2many(
+    estudiantes_ids = fields.Many2many(
         'cursos_online.estudiante',
         'cursos_online_curso_estudiante_rel',
         'curso_id',
@@ -57,10 +58,10 @@ class CursoOnline(models.Model):
         string='Estudiantes',
     )
 
-    @api.constrains('duration_hours', 'price')
-    def _check_positive_values(self):
+    @api.constrains('duracion_horas', 'precio')
+    def _verificar_valores_positivos(self):
         for curso in self:
-            if curso.duration_hours <= 0:
+            if curso.duracion_horas <= 0:
                 raise ValidationError('La duración debe ser mayor que cero.')
-            if curso.price < 0:
+            if curso.precio < 0:
                 raise ValidationError('El precio no puede ser negativo.')
