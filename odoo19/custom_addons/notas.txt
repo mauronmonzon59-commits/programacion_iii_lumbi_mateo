@@ -1,0 +1,15 @@
+arrancar odoo
+python odoo/odoo-bin --config=odoo-dev.conf
+
+para actualizar el módulo
+python odoo/odoo-bin --config=odoo-dev.conf -u equipo_prestamos -d odoo19_dev --stop-after-init
+
+modo shell
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev
+
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev < /home/alumnos/Documents/programacion_ii_lumbi_mateo/odoo/custom_addons/equipo_prestamos/scripts/1_contar_scripts.py
+
+
+exec(open('/home/alumnos/Documents/programacion_ii_lumbi_mateo/odoo/custom_addons/equipo_prestamos/scripts/1_contar_scripts.py').read())
+
+

@@ -1,7 +1,7 @@
 {
     'name': 'Cursos Online',
-    'version': '19.0.2.0.1',
-    'category': 'Services',
+    'version': '19.0.2.0.2',
+    'category': 'Servicios',
     'summary': 'Modelos para gestionar cursos online',
     'depends': ['base'],
     'data': [

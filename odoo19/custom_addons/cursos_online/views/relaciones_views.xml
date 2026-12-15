@@ -5,8 +5,8 @@
         <field name="model">cursos_online.instructor</field>
         <field name="arch" type="xml">
             <list string="Instructores">
-                <field name="name"/>
-                <field name="email"/>
+                <field name="nombre"/>
+                <field name="correo_electronico"/>
             </list>
         </field>
     </record>
@@ -18,15 +18,15 @@
             <form string="Instructor">
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="email"/>
+                        <field name="nombre"/>
+                        <field name="correo_electronico"/>
                     </group>
                     <group string="Cursos">
-                        <field name="course_ids" nolabel="1">
+                        <field name="cursos_ids" nolabel="1">
                             <list>
-                                <field name="name"/>
-                                <field name="level"/>
-                                <field name="state"/>
+                                <field name="nombre"/>
+                                <field name="nivel"/>
+                                <field name="estado"/>
                             </list>
                         </field>
                     </group>
@@ -46,8 +46,8 @@
         <field name="model">cursos_online.estudiante</field>
         <field name="arch" type="xml">
             <list string="Estudiantes">
-                <field name="name"/>
-                <field name="email"/>
+                <field name="nombre"/>
+                <field name="correo_electronico"/>
             </list>
         </field>
     </record>
@@ -59,11 +59,11 @@
             <form string="Estudiante">
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="email"/>
+                        <field name="nombre"/>
+                        <field name="correo_electronico"/>
                     </group>
                     <group string="Cursos inscritos">
-                        <field name="course_ids" widget="many2many_tags"/>
+                        <field name="cursos_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
             </form>

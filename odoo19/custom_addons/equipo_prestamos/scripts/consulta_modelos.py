@@ -177,5 +177,17 @@ def dominio_equipos(self, categoria=None, solo_disponibles=False):
         filtro.append(('estado', '=', 'disponible'))
     return self.env['equipo.prestamos.equipo'].search[filtro]
 
+# Agrupar préstamos activos por persona que recibe y mes del préstamo
+contador = env['equipo.prestamos.prestamo']._read_group(
+    domain=[('estado', '!=', 'devuelto')],
+    groupby=['persona_recibe', 'fecha_prestamo:month'],
+    aggregates=['id:count'],
+)
+contador
 
 
+
+
+Prestamo._read_group(domain=[], groupby=[], aggregates=['dias_atraso:sum'])
+Prestamo._read_group(domain=[], groupby=[], aggregates=['dias_atraso:avg'])
+Prestamo._read_group(domain=[], groupby=[], aggregates=['dias_atraso:main','dias_atraso:max',])

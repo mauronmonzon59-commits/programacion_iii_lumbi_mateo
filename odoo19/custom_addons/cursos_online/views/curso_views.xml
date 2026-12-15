@@ -5,13 +5,13 @@
         <field name="model">cursos_online.curso</field>
         <field name="arch" type="xml">
             <list string="Cursos online">
-                <field name="name"/>
-                <field name="instructor_id"/>
-                <field name="duration_hours"/>
-                <field name="price"/>
-                <field name="currency_id" column_invisible="True"/>
-                <field name="level"/>
-                <field name="state" widget="badge"/>
+                <field name="nombre"/>
+                <field name="docente_id"/>
+                <field name="duracion_horas"/>
+                <field name="precio"/>
+                <field name="moneda_id" column_invisible="True"/>
+                <field name="nivel"/>
+                <field name="estado" widget="badge"/>
             </list>
         </field>
     </record>
@@ -24,22 +24,22 @@
                 <sheet>
                     <group>
                         <group>
-                            <field name="name"/>
-                            <field name="instructor_id"/>
-                            <field name="level"/>
-                            <field name="state"/>
+                            <field name="nombre"/>
+                            <field name="docente_id"/>
+                            <field name="nivel"/>
+                            <field name="estado"/>
                         </group>
                         <group>
-                            <field name="duration_hours"/>
-                            <field name="currency_id"/>
-                            <field name="price"/>
+                            <field name="duracion_horas"/>
+                            <field name="moneda_id"/>
+                            <field name="precio"/>
                         </group>
                     </group>
                     <group>
-                        <field name="description"/>
+                        <field name="descripcion"/>
                     </group>
                     <group string="Estudiantes inscritos">
-                        <field name="student_ids" widget="many2many_tags"/>
+                        <field name="estudiantes_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
             </form>

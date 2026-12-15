@@ -4,12 +4,13 @@ from odoo import fields, models
 class Instructor(models.Model):
     _name = 'cursos_online.instructor'
     _description = 'Instructor de cursos online'
-    _order = 'name'
+    _rec_name = 'nombre'
+    _order = 'nombre'
 
-    name = fields.Char(string='Nombre', required=True)
-    email = fields.Char(string='Correo electrónico')
-    course_ids = fields.One2many(
+    nombre = fields.Char(string='Nombre', required=True)
+    correo_electronico = fields.Char(string='Correo electrónico')
+    cursos_ids = fields.One2many(
         'cursos_online.curso',
-        'instructor_id',
+        'docente_id',
         string='Cursos',
     )
